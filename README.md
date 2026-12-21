@@ -2,7 +2,7 @@
 
 ## Features
 
-[ ] Add expenses
+- [ ] Add expenses
 - [ ] View all expenses
 - [ ] Show total
 - [ ] Save to file (v1)
