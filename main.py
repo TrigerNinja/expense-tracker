@@ -1,3 +1,6 @@
+from expense_classes import Expense
+
+
 expense_List = []
 
 def main():
@@ -7,14 +10,12 @@ def main():
 
         if num=="1":
             expense_List.append(add_expense())
-            print("add")
         elif num=="2":
             view_expense()
-            print("View")
         elif num=="3":
             break
 
-# completed
+
 def choice():
     print("--Expense Tracker--")
     print("1. Add")
@@ -22,25 +23,27 @@ def choice():
     print("3. Quit")
     print("Please select your choice:", end='')
 
-# completed
+
 def view_expense():
     totalExpenses = 0
-    for viewItems in expense_List:
-        print()
-        print(f"Amount: \t{viewItems['Amount']:.2f}")
-        print(f"Category: \t{viewItems['Category']}")
-        print(f"Description: \t{viewItems['Description']}")
-        totalExpenses = totalExpenses + viewItems['Amount']
+    for view in expense_List:
+        print("___________________________________")
+        print(f"Amount: \t{view.amount:.2f}")
+        print(f"Category: \t{view.category}")
+        print(f"Description: \t{view.description}")
+        print(f"Date: \t\t{view.date}")
+
+        totalExpenses = totalExpenses + view.amount
     print()
-    print(f"Total Expenses: {totalExpenses}")
+    print(f"Total Expenses: {totalExpenses:.2f}")
 
-# completed
 def add_expense():
-    a = float(input("Enter amount: "))
-    b = input("Enter category: ").strip()
-    c = input("Enter description: ").strip()
+    a_amount = float(input("Enter amount: "))
+    b_category = input("Enter category: ").strip()
+    c_description = input("Enter description: ").strip()
+    d_date = input("Enter date: ").strip()
 
-    return {"Amount": a, "Category": b, "Description": c}
+    return Expense(a_amount, b_category, c_description, d_date)
 
 
 
