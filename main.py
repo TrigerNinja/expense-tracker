@@ -1,9 +1,12 @@
-from expense_classes import Expense
+import json
+import os
 
+from expense_classes import Expense
 
 expense_List = []
 
 def main():
+    ReadFile()
     while True:
         choice()
         num = input().strip()
@@ -13,8 +16,32 @@ def main():
         elif num=="2":
             view_expense()
         elif num=="3":
+            WriteSaveFile()
             break
 
+# Data Storage:
+
+def expense_to_dictionary(j):
+    return {"amount":j.amount, "category":j.category, "description":j.description, "date":j.date}
+
+def WriteSaveFile():
+    aList = []
+    for i in expense_List:
+        aList.append(expense_to_dictionary(i))
+
+    with open("expensesData.json", "w") as f:
+        json.dump(aList, f, indent=4)
+
+def ReadFile():
+    if os.path.exists("expensesData.json"):
+        with open("expensesData.json", "r") as f:
+            data = json.load(f)
+
+            for item in data:
+                s = Expense(item['amount'], item['category'], item['description'], item['date'])
+                expense_List.append(s)
+
+# Other Programs:
 
 def choice():
     print("--Expense Tracker--")
@@ -22,7 +49,6 @@ def choice():
     print("2. View")
     print("3. Quit")
     print("Please select your choice:", end='')
-
 
 def view_expense():
     totalExpenses = 0
@@ -32,8 +58,8 @@ def view_expense():
         print(f"Category: \t{view.category}")
         print(f"Description: \t{view.description}")
         print(f"Date: \t\t{view.date}")
-
         totalExpenses = totalExpenses + view.amount
+
     print()
     print(f"Total Expenses: {totalExpenses:.2f}")
 
@@ -46,6 +72,5 @@ def add_expense():
     return Expense(a_amount, b_category, c_description, d_date)
 
 
-
-# The Main Output Is Here!
+# The program runs here!
 main()
