@@ -23,7 +23,6 @@ def main():
             expense_List.clear()
             if os.path.exists("expensesData.json"):
                 os.remove("expensesData.json")
-                break
             break
 
 # Data Storage:
